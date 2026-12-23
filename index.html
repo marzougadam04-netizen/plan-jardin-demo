@@ -48,7 +48,7 @@ header .tel{box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);background:rgba(8,1
 .hero{position:relative;height:175vh;height:175svh;background:var(--night)}
 .pin{position:sticky;top:0;height:100vh;height:100svh;min-height:340px;overflow:hidden;background:var(--night)}
 .pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pin::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(5,10,7,.82));pointer-events:none}
+.pin::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(transparent,rgba(5,10,7,.62));pointer-events:none}
 .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .hero.nogl{height:100vh;height:100svh}
 .hero.nogl .pin{background:var(--night) 50%/cover}
@@ -152,6 +152,7 @@ footer{background:var(--night);color:#b9c8bc;padding:40px var(--pad) calc(40px +
   .logo svg{width:28px;height:28px}
   header .tel{font-size:17px;padding:9px 14px}
   .foot{flex-direction:column;align-items:stretch;gap:20px}
+  .pin::after{height:52%;background:linear-gradient(transparent,rgba(5,10,7,.78) 62%)}
   .acts .btn{flex:1;padding:0 10px;font-size:18px;white-space:nowrap}
   .view{height:74vh;height:74svh}
   .cap{flex-direction:column;align-items:flex-start;gap:16px}
@@ -344,7 +345,7 @@ void main(){
   c=mix(c,im(q-vec2(0.,.062)),box(q,vec2(.4896,.6565),vec2(.0235,.0275)));
   c=mix(c,im(q+vec2(.046,0.)),box(q,vec2(.4896,.6895),vec2(.036,.0068)));
   c=mix(c,im(q+vec2(-.055,.03)),box(q,vec2(.9135,.409),vec2(.024,.026)));
-  float lum=dot(c,vec3(.3,.6,.1));
+  float lum=dot(c,vec3(.3,.6,.1)),raw=lum;
   /* les lumières s'allument du bassin vers nous */
   float lit=smoothstep(0.,.42,on*1.5-(w>.5?0.:.18+d*.85)-ns(q*6.)*.12);
   float fire=smoothstep(.55,.95,lum)*(1.-w);
@@ -352,13 +353,14 @@ void main(){
   c*=1.+fire*.14*(ns(vec2(t*2.3,q.x*30.+q.y*20.))-.5);
   c+=w*lit*vec3(.55,.95,.9)*(pow(r1*r2,2.2)*.95);
   /* lueur du bassin sur la brume et les feuillages */
+  c=mix(vec3(dot(c,vec3(.3,.6,.1))),c,1.16);c=mix(c,c*c*(3.-2.*c),.35*lit);
   float gl=exp(-length((q-vec2(.5,.72))*vec2(2.1,2.6))*2.1);
   c+=vec3(.03,.13,.12)*gl*on*(.6+.6*ns(q*vec2(5.,9.)+vec2(t*.05,-t*.03)));
   /* étoiles */
   if(d<.05&&q.y<.45){vec2 g=q*vec2(210.,140.),h=floor(g);float a=hs(h);if(a>.975){vec2 o=fract(g)-.5;c+=vec3(.9,.92,1.)*smoothstep(.3,0.,length(o))*(.25+.35*sin(t*1.3+a*900.))*on;}}
   /* le titre, derrière les grandes palmes */
   vec2 tv=(f-vec2(.5,.55))*(1.-walk*.3)+vec2(.5,.55)-look*.12;tv.y+=(1.-ttl)*.05;
-  vec2 tx=texture2D(T,tv).rg;float back=1.-smoothstep(.5,.62,d),sh=smoothstep(0.,.35,ttl*1.35-f.x);
+  vec3 tx=texture2D(T,tv).rgb;float back=max(1.-smoothstep(.47,.55,d)*max(smoothstep(.045,.15,raw),smoothstep(.78,.88,d)),smoothstep(.2,.6,tx.b)*.94),sh=smoothstep(0.,.35,ttl*1.35-f.x);
   c+=vec3(.42,.3,.15)*tx.g*sh*(.3+.7*back);
   c=mix(c,mix(vec3(1.,.985,.94),vec3(.98,.86,.64),smoothstep(-.1,1.,tx.g*.5+f.y)),tx.r*sh*back);
   /* lucioles */
@@ -386,10 +388,12 @@ const hero=$('#hero'),pin=$('.pin');
     const pen=document.createElement('canvas'),x=pen.getContext('2d');let tt=null;
     const title=()=>{const W=cv.clientWidth,H=cv.clientHeight,k=Math.min(2,devicePixelRatio||1,Math.min(max,3072)/Math.max(W,H));pen.width=Math.round(W*k);pen.height=Math.round(H*k);
       const two=W/H<.95,L=two?["L'art","du jardin"]:["L'art du jardin"];x.textAlign='center';x.textBaseline='alphabetic';x.font='400 100px Italiana, Didot, serif';
-      const m=Math.max(...L.map(l=>x.measureText(l).width)),fs=Math.min(pen.width*(two?.86:.83)/m*100,pen.height*(two?.2:.4));
+      const m=Math.max(...L.map(l=>x.measureText(l).width)),fs=Math.min(pen.width*(two?.86:.76)/m*100,pen.height*(two?.2:.4));
       x.font=`400 ${fs}px Italiana, Didot, serif`;x.globalCompositeOperation='source-over';x.shadowColor='transparent';x.fillStyle='#000';x.fillRect(0,0,pen.width,pen.height);
       const y0=pen.height*(two?.27:.43),lh=fs*.98;x.globalCompositeOperation='lighter';x.fillStyle='#f00';
       L.forEach((l,i)=>x.fillText(l,pen.width/2,y0+i*lh));
+      /* l'apostrophe reste toujours lisible */
+      x.save();x.beginPath();const l0=x.measureText(L[0]).width,xl=pen.width/2-l0/2+x.measureText('L').width;x.rect(xl,y0-fs,x.measureText("L'").width-x.measureText('L').width,fs*1.1);x.clip();x.fillStyle='#00f';x.fillText(L[0],pen.width/2,y0);x.restore();
       x.shadowColor='#0f0';x.shadowBlur=fs*.42;x.shadowOffsetX=pen.width*2;L.forEach((l,i)=>x.fillText(l,pen.width/2-pen.width*2,y0+i*lh));x.shadowOffsetX=0;x.shadowBlur=0;
       tt=E.tex(pen,tt);E.bind('T',2,tt);};
     const place=()=>{E.fit();title();if(tall()!==mode){const n=tall();pic(n).then(p=>{if(tall()===n){mode=n;E.tex(p,ti);E.bind('I',0,ti);map();}}).catch(()=>{});}};
