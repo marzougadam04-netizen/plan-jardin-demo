@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan Jardin Maroc, paysagiste à Témara et Rabat</title>
+<meta name="description" content="Création et entretien de jardins à Témara et Rabat : pelouse, piscine, plantations, éclairage. Choisissez votre style et demandez un devis sur WhatsApp.">
+<meta property="og:title" content="Plan Jardin Maroc, paysagiste à Témara et Rabat">
+<meta property="og:description" content="De la terre nue au jardin dont vous rêvez.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1782939355736-fc6ed5c24b88?w=1200&h=630&fit=crop&q=75&fm=jpg">
+<meta name="theme-color" content="#16271c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316271c'/%3E%3Cpath d='M32 52V30M32 36C20 36 14 28 14 16c12 0 18 8 18 20zM32 42c0-10 6-17 18-17 0 11-7 17-18 17z' fill='none' stroke='%23e6b23c' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="avant.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16271c; --leaf:#2d5c3b; --mist:#f1f4ec; --sage:#dde5d5; --pot:#e6b23c; --blue:#2b57c4; --soft:#55655a;
+  --pad:clamp(20px,5vw,80px); --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Ysabeau","Gill Sans","Optima",sans-serif;font-size:19px;line-height:1.5;color:var(--ink);background:var(--mist);overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-weight:400;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(38px,5.4vw,76px)}
+.sub{font-size:clamp(19px,1.6vw,22px);color:var(--soft);max-width:34em;margin-top:16px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;background:var(--pot);color:var(--ink);font-weight:600;font-size:19px;text-decoration:none;transition:transform .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-2px);background:#f0c053}
+.btn.line{background:rgba(22,39,28,.28);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+.btn.line:hover{background:rgba(22,39,28,.5)}
+
+header{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);color:var(--ink)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:23px;letter-spacing:-.01em}
+.logo svg{width:34px;height:34px}
+header nav{display:flex;gap:30px;align-items:center;font-weight:500}
+header nav a{text-decoration:none}
+header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+header .tel,.logo{white-space:nowrap}
+header .tel{background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px}
+
+/* accueil */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#8d5a40 url(avant.webp) 50% 50%/cover}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
+.hero.on canvas{opacity:1}
+.hero.nogl{background-image:url("https://images.unsplash.com/photo-1782939355736-fc6ed5c24b88?w=1920&h=1080&fit=crop&crop=entropy&q=75&auto=format")}
+.hero::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(12,22,14,.72));pointer-events:none}
+.hero-in{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(22px,4.5vh,46px);color:#fff;display:grid;grid-template-columns:1fr minmax(300px,440px);gap:40px;align-items:end}
+h1{font-size:clamp(46px,7vw,112px);max-width:9.5em;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.grow{background:rgba(14,26,17,.55);border-radius:18px;padding:18px 22px 16px}
+.grow output{display:block;font-size:23px;font-weight:500;line-height:1.2}
+.grow .ends{display:flex;justify-content:space-between;font-size:16px;opacity:.85}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:grab;touch-action:pan-y}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--pot) var(--v,0%),rgba(255,255,255,.4) var(--v,0%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--pot) var(--v,0%),rgba(255,255,255,.4) var(--v,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:#fff;border:7px solid var(--pot);box-shadow:0 3px 12px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:7px solid var(--pot);box-shadow:0 3px 12px rgba(0,0,0,.35)}
+
+section{padding:clamp(76px,10vw,150px) var(--pad)}
+
+/* styles 3D */
+.view{position:relative;margin-top:clamp(30px,4vw,54px);height:min(76vh,780px);border-radius:20px;overflow:hidden;background:var(--sage) 50%/cover;touch-action:pan-y;cursor:move}
+.view canvas{position:absolute;inset:0;width:100%;height:100%}
+.view::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(10,20,12,.75));pointer-events:none}
+.cap{position:absolute;z-index:2;left:clamp(20px,3vw,44px);right:clamp(20px,3vw,44px);bottom:clamp(20px,3vw,40px);color:#fff;display:flex;justify-content:space-between;align-items:end;gap:24px}
+.cap h3{font-size:clamp(34px,4.2vw,62px)}
+.cap p{max-width:30em;margin-top:8px}
+.cap .btn{flex:none}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:14px}
+.tabs button{text-align:left;font-weight:500;font-size:18px;line-height:1.2;padding-bottom:4px}
+.tabs span{display:block;aspect-ratio:3/2;overflow:hidden;border-radius:12px;margin-bottom:9px;background:var(--sage);box-shadow:0 0 0 0 var(--pot);transition:box-shadow .25s}
+.tabs img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.tabs button:hover img{transform:scale(1.06)}
+.tabs [aria-selected=true] span{box-shadow:0 0 0 4px var(--mist),0 0 0 7px var(--pot)}
+.small{font-size:16px;color:var(--soft);margin-top:18px}
+
+/* étapes */
+.steps{background:var(--ink);color:#fff}
+.steps .sub{color:#b9c8bc}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,26px);margin-top:clamp(34px,4.5vw,64px);list-style:none;perspective:1500px}
+.row li{transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.row canvas{width:100%;aspect-ratio:4/3;border-radius:14px;display:block;background:#33463a}
+.row h3{font-size:clamp(25px,2.1vw,32px);margin:20px 0 8px}
+.row p{color:#b9c8bc}
+
+/* services et avis */
+.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(44px,7vw,120px);align-items:start}
+.svc{list-style:none;margin-top:34px;border-top:1px solid #c5d0c0}
+.svc li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;padding:20px 0;border-bottom:1px solid #c5d0c0}
+.svc b{font-weight:500;font-size:25px;line-height:1.15;letter-spacing:-.01em}
+.svc span{color:var(--soft)}
+.note{display:flex;align-items:center;gap:18px}
+.note strong{font-weight:300;font-size:clamp(84px,9vw,140px);line-height:.85;letter-spacing:-.05em}
+.stars{color:#b98512;font-size:24px;letter-spacing:2px;line-height:1.1}
+blockquote{margin-top:34px;font-size:clamp(23px,1.9vw,28px);line-height:1.32}
+blockquote+blockquote{font-size:21px}
+cite{display:block;font-style:normal;font-size:17px;color:var(--soft);margin-top:8px}
+
+/* devis */
+.quote{background:var(--sage)}
+form{background:#fff;border-radius:20px;padding:clamp(22px,3.2vw,46px)}
+fieldset{border:0;margin-bottom:30px}
+legend,.lab{font-weight:600;font-size:20px;margin-bottom:12px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips label{position:relative}
+.chips input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.chips span{display:block;padding:10px 19px;min-height:46px;border-radius:999px;background:var(--mist);transition:background .2s,color .2s}
+.chips input:checked+span{background:var(--leaf);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.surf{display:flex;align-items:center;gap:20px}
+.surf output{font-size:34px;font-weight:400;min-width:4.2em;letter-spacing:-.02em}
+.surf input::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--leaf) var(--v,20%),#d3dccd var(--v,20%))}
+.surf input::-moz-range-track{background:linear-gradient(90deg,var(--leaf) var(--v,20%),#d3dccd var(--v,20%))}
+.surf input::-webkit-slider-thumb{border-color:var(--leaf)}
+.surf input::-moz-range-thumb{border-color:var(--leaf)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two input{width:100%;height:54px;border:1.5px solid #c5d0c0;border-radius:12px;padding:0 16px;background:#fff}
+.err{color:#a0341f;min-height:28px;margin-top:8px}
+form .btn{width:100%;min-height:60px;font-size:21px}
+.info{margin-top:40px;border-top:1px solid #b9c7b2}
+.info div{display:grid;grid-template-columns:6.5em 1fr;padding:15px 0;border-bottom:1px solid #b9c7b2}
+.info dt{color:var(--soft)}
+
+footer{background:var(--ink);color:#b9c8bc;padding:40px var(--pad) calc(40px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:17px}
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9;width:60px;height:60px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .3s}
+.wa.on{opacity:1;pointer-events:auto}
+
+@media (max-width:900px){
+  body{font-size:18px}
+  header nav a:not(.tel){display:none}
+  header{padding:14px 16px 14px var(--pad)}
+  .logo{font-size:20px;gap:9px}
+  .logo svg{width:28px;height:28px}
+  header .tel{font-size:17px;padding:9px 15px}
+  .hero-in{grid-template-columns:1fr;gap:20px}
+  h1{font-size:clamp(42px,12.4vw,76px)}
+  .acts{margin-top:18px}
+  .acts{flex-wrap:nowrap}
+  .acts .btn{flex:1;padding:0 10px;font-size:18px;white-space:nowrap}
+  .grow .ends span:nth-child(2){display:none}
+  .grow{padding:14px 18px 10px}
+  .grow output{font-size:20px}
+  .view{height:min(70svh,600px)}
+  .cap{flex-direction:column;align-items:flex-start;gap:16px}
+  .tabs{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--pad)*-1);padding:8px var(--pad);scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 132px;scroll-snap-align:center}
+  .row{grid-template-columns:1fr 1fr;row-gap:34px}
+  .duo{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .row{grid-template-columns:1fr}
+  .svc li{grid-template-columns:1fr;gap:4px}
+  .two{grid-template-columns:1fr}
+  .surf{flex-direction:column;align-items:stretch;gap:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 56V30M32 37C19 37 12 28 12 14c13 0 20 9 20 23zM32 45c0-11 7-19 20-19 0 13-8 19-20 19z" fill="none" stroke="#2d5c3b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>Plan Jardin Maroc</a>
+  <nav aria-label="Menu"><a href="#styles">Styles</a><a href="#etapes">Étapes</a><a href="#avis">Avis</a><a class="tel" href="tel:+212660805555">06 60 80 55 55</a></nav>
+</header>
+
+<main id="top">
+<div class="hero" id="hero">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div>
+      <h1>De la terre nue au jardin dont vous rêvez</h1>
+      <div class="acts"><a class="btn" href="#devis">Demander un devis</a><a class="btn line" href="#styles">Choisir un style</a></div>
+    </div>
+    <div class="grow">
+      <output id="stage" for="grow">Terrain nu</output>
+      <input id="grow" type="range" min="0" max="1000" value="0" aria-label="Faire pousser le jardin">
+      <div class="ends"><span>Avant</span><span>Glissez pour voir le jardin pousser</span><span>Après</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="styles">
+  <h2>Quel jardin vous ressemble ?</h2>
+  <p class="sub">Choisissez une ambiance, puis bougez la souris ou le doigt sur l'image pour regarder autour de vous.</p>
+  <div class="view" id="view">
+    <canvas id="gl2" aria-hidden="true"></canvas>
+    <div class="cap"><div aria-live="polite"><h3 id="vt"></h3><p id="vp"></p></div><a class="btn" href="#devis" id="want">Je veux ce style</a></div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Styles de jardin"></div>
+  <p class="small">Exemples d'ambiance. Votre jardin est dessiné pour votre terrain.</p>
+</section>
+
+<section class="steps" id="etapes">
+  <h2>Le même terrain, quatre étapes plus tard</h2>
+  <p class="sub">Vous savez à chaque moment où en est votre jardin et ce qui vient ensuite.</p>
+  <ol class="row" id="row">
+    <li><canvas width="720" height="540" data-p="0" role="img" aria-label="Terrain nu"></canvas><h3>Visite et plan</h3><p>Nous mesurons le terrain, écoutons vos envies et dessinons le jardin.</p></li>
+    <li><canvas width="720" height="540" data-p=".4" role="img" aria-label="Pelouse posée"></canvas><h3>Sol et gazon</h3><p>La terre est préparée, l'arrosage est installé et la pelouse est posée.</p></li>
+    <li><canvas width="720" height="540" data-p=".64" role="img" aria-label="Terrasse et piscine en place"></canvas><h3>Terrasse et piscine</h3><p>Dallage, bassin et coin détente prennent leur place.</p></li>
+    <li><canvas width="720" height="540" data-p="1" role="img" aria-label="Jardin planté et terminé"></canvas><h3>Plantations</h3><p>Palmiers, arbres et massifs donnent de l'ombre et de l'intimité.</p></li>
+  </ol>
+</section>
+
+<section class="duo">
+  <div>
+    <h2>Ce que nous faisons pour vous</h2>
+    <ul class="svc">
+      <li><b>Création de jardin</b><span>Villa, riad, résidence ou entreprise, du plan jusqu'à la dernière plante.</span></li>
+      <li><b>Gazon et plantations</b><span>Des plantes adaptées au soleil et à l'air marin de la côte.</span></li>
+      <li><b>Arrosage automatique</b><span>Un jardin vert sans y penser et sans gaspiller l'eau.</span></li>
+      <li><b>Terrasse et piscine</b><span>Allées, dallage et abords de bassin.</span></li>
+      <li><b>Éclairage</b><span>Votre jardin se vit aussi le soir.</span></li>
+      <li><b>Entretien</b><span>Tonte, taille et soins réguliers pour qu'il reste beau.</span></li>
+    </ul>
+  </div>
+  <div id="avis">
+    <div class="note"><strong>4,6</strong><div><div class="stars" role="img" aria-label="4,6 étoiles sur 5">★★★★★</div>13 avis Google</div></div>
+    <blockquote>« Le travail est soigné et les conseils sont pertinents. Ils proposent des solutions adaptées aux besoins du client. »<cite>Avis Google</cite></blockquote>
+    <blockquote>« Magnifique jardin tropical, très bien entretenu. Excellent service et beau design. »<cite>Avis Google, traduit de l'anglais</cite></blockquote>
+    <blockquote>« L'équipe est compétente, attentive et tient ses promesses. »<cite>Avis Google, traduit de l'anglais</cite></blockquote>
+  </div>
+</section>
+
+<section class="quote duo" id="devis">
+  <div>
+    <h2>Parlez-nous de votre terrain</h2>
+    <p class="sub">Trois choix, votre prénom, et la demande s'ouvre dans WhatsApp, prête à envoyer. Ajoutez-y une photo du terrain si vous en avez une.</p>
+    <dl class="info">
+      <div><dt>Téléphone</dt><dd><a href="tel:+212660805555">06 60 80 55 55</a></dd></div>
+      <div><dt>Adresse</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=33.9154856,-6.918273" target="_blank" rel="noopener">38 rue de Rabat, Témara</a></dd></div>
+      <div><dt>Horaires</dt><dd>Lundi à vendredi 8h à 18h, samedi 8h à 12h</dd></div>
+    </dl>
+  </div>
+  <form id="form" novalidate>
+    <fieldset><legend>Votre style</legend><div class="chips" id="fs"></div></fieldset>
+    <fieldset><legend>Vos envies</legend><div class="chips">
+      <label><input type="checkbox" name="n" value="Gazon" checked><span>Gazon</span></label>
+      <label><input type="checkbox" name="n" value="Arbres et plantes"><span>Arbres et plantes</span></label>
+      <label><input type="checkbox" name="n" value="Piscine"><span>Piscine</span></label>
+      <label><input type="checkbox" name="n" value="Terrasse"><span>Terrasse</span></label>
+      <label><input type="checkbox" name="n" value="Arrosage automatique"><span>Arrosage</span></label>
+      <label><input type="checkbox" name="n" value="Éclairage"><span>Éclairage</span></label>
+      <label><input type="checkbox" name="n" value="Entretien"><span>Entretien</span></label>
+    </div></fieldset>
+    <fieldset><label class="lab" for="surf">Surface du terrain</label><div class="surf"><output id="so" for="surf">200 m²</output><input id="surf" type="range" min="20" max="1000" step="10" value="200"></div></fieldset>
+    <div class="two">
+      <div><label class="lab" for="nom">Votre prénom</label><input id="nom" autocomplete="given-name"></div>
+      <div><label class="lab" for="ville">Ville ou quartier</label><input id="ville" autocomplete="address-level2" placeholder="Harhoura, Souissi…"></div>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn">Envoyer sur WhatsApp</button>
+  </form>
+</section>
+</main>
+
+<footer><span>Plan Jardin Maroc, paysagiste à Témara</span><span>Site par <a href="https://marzougadam.netlify.app" target="_blank" rel="noopener">Adam Marzoug</a></span></footer>
+<a class="wa" id="wa" href="https://wa.me/212660805555?text=Bonjour%20Plan%20Jardin%20Maroc%2C%20j'ai%20un%20projet%20de%20jardin." target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg width="31" height="31" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.3 19.4L3 29l6.8-1.8A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-4 1 1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.7 1.2 3.1 1.3 3.3 2.3 3.5 5.6 4.9c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg></a>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), U=(id,q)=>`https://images.unsplash.com/photo-${id}?${q}&auto=format`;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches, phone=matchMedia('(max-width: 900px)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+
+/* ---- mini moteur WebGL : un seul plan par scène, aucune librairie ---- */
+const load=u=>new Promise((ok,ko)=>{const i=new Image();if(/^http/.test(u))i.crossOrigin='anonymous';i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=()=>ko(new Error(u));i.src=u;});
+function engine(cv,frag){
+  const g=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'});
+  if(!g)throw new Error('webgl');
+  const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(o));return o;};
+  const P=g.createProgram();g.attachShader(P,sh(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 f;void main(){f=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
+  g.attachShader(P,sh(g.FRAGMENT_SHADER,frag));g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))throw new Error(g.getProgramInfoLog(P));g.useProgram(P);
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+  const a=g.getAttribLocation(P,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
+  const loc={},L=n=>n in loc?loc[n]:(loc[n]=g.getUniformLocation(P,n));
+  let q=Math.min(devicePixelRatio||1,phone?1.5:1.6),slow=0;
+  const E={g,
+    tex(img){const t=g.createTexture();g.activeTexture(g.TEXTURE7);g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,img);
+      for(const [k,v] of [[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,v);return t;},
+    bind(n,u,t){g.activeTexture(g.TEXTURE0+u);g.bindTexture(g.TEXTURE_2D,t);g.uniform1i(L(n),u);},
+    f(n,...v){g['uniform'+v.length+'f'](L(n),...v);},
+    size(w,h){if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}g.viewport(0,0,w,h);E.f('res',w,h);},
+    fit(){E.size(Math.round(cv.clientWidth*q),Math.round(cv.clientHeight*q));},
+    draw(){g.drawArrays(g.TRIANGLES,0,3);},
+    /* si l'appareil peine, on baisse la définition au lieu de saccader */
+    pace(dt){if(dt>.024&&dt<.2){if(++slow>14&&q>.75){q=Math.max(.75,q*.78);slow=0;E.fit();}}else if(slow>0)slow-=.5;}
+  };return E;
+}
+/* boucle : ne tourne que si la scène est à l'écran */
+function run(el,step){let on=false,last=0,id=0;const tick=t=>{const dt=Math.min(.2,(t-last)/1000);last=t;step(dt,t);id=on?requestAnimationFrame(tick):0;};
+  new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!id){last=performance.now();id=requestAnimationFrame(tick);}}).observe(el);}
+/* regard : souris, doigt, et léger mouvement naturel */
+function gaze(el){const s={x:0,y:0,tx:0,ty:0,k:0};el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect();s.tx=clamp((e.clientX-b.left)/b.width)*2-1;s.ty=clamp((e.clientY-b.top)/b.height)*2-1;s.k=1;},{passive:true});
+  el.addEventListener('pointerleave',()=>s.k=0);
+  s.step=(dt,t)=>{const dx=s.k?s.tx:Math.sin(t*.00042)*.55,dy=s.k?s.ty:Math.sin(t*.00031)*.3,r=1-Math.exp(-dt*(s.k?5:1.8));s.x+=(dx-s.x)*r;s.y+=(dy-s.y)*r;};return s;}
+
+const COVER=`vec2 cover(vec2 f,float ia,vec2 c,float z){float ra=res.x/res.y;vec2 s=(ra>ia?vec2(1.,ia/ra):vec2(ra/ia,1.))*z;return clamp(c,s*.5+.5*(1.-z),1.-s*.5-.5*(1.-z))+(f-.5)*s;}`;
+
+/* ---- scène 1 : le jardin qui pousse ---- */
+const HERO=`precision highp float;varying vec2 f;uniform vec2 res,look,focus;uniform float p,walk;uniform sampler2D A,B,M;
+${COVER}
+float ch(vec2 u,float i){return texture2D(M,vec2(u.x,(clamp(u.y,.003,.997)+i)/3.)).r;}
+float hs(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}
+float ns(vec2 v){vec2 i=floor(v),u=fract(v);u=u*u*(3.-2.*u);return mix(mix(hs(i),hs(i+vec2(1,0)),u.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),u.x),u.y);}
+float seg(float a,float b){return clamp((p-a)/(b-a),0.,1.);}
+void main(){
+  vec2 u=cover(f,16./9.,focus,.94),q=u;
+  for(int i=0;i<3;i++){float d=ch(q,0.);q=u+look*(d-.12);q=vec2(.5,.36)+(q-vec2(.5,.36))*(1.-walk*(.05+d*.5));}
+  vec3 a=texture2D(A,q).rgb,b=texture2D(B,q).rgb,c=b;
+  float z=ch(q,2.),persp=.12+.88*clamp((q.y-.38)/.62,0.,1.);
+  float n=ns(vec2(q.x*7./persp,q.y*26.))*.6+ns(vec2(q.x*38./persp,q.y*120.))*.4;
+  /* gazon : il avance du premier plan vers le mur */
+  float lawn=smoothstep(0.,.13,seg(.02,.4)*1.45-(1.-q.y)/.62-n*.3);
+  float edge=lawn*(1.-lawn)*4.;
+  vec3 grass=mix(a,a*vec3(1.25,1.2,.7)+.03,edge*.55);
+  /* terrasse et bassin, puis le salon de jardin */
+  float hard=smoothstep(0.,.12,seg(.36,.6)*1.3-(1.-q.x)/.66-n*.12);
+  float sofa=smoothstep(0.,.22,seg(.5,.66)*1.25-(.52-q.y)*1.6-n*.1);
+  if(z<.17)c=mix(b,grass,lawn);else if(z<.5)c=mix(b,a,hard);else if(z<.83)c=mix(b,a,sofa);
+  else{
+    /* arbres : chaque colonne grandit depuis le pied du mur */
+    float yb=q.x<.33?mix(.403,.391,q.x/.33):mix(.391,.438,(q.x-.33)/.67);
+    float w=ns(vec2(q.x*9.,3.))*.75;
+    float g=clamp(seg(.58,.97)*1.75-w,0.,1.);g=1.-pow(1.-g,3.);
+    vec2 s=vec2(q.x+(1.-g)*.006*sin(q.y*40.+q.x*30.),yb-(yb-q.y)/max(g,.02));
+    c=mix(b,a,(1.-ch(q,1.))*seg(.3,.95));
+    if(s.y>0.&&g>.02){float m=ch(s,1.)*step(.83,ch(s,2.));if(s.y<.1&&s.x>.72)m*=seg(.93,1.);c=mix(c,texture2D(A,s).rgb,m);}
+  }
+  c=mix(c,a,smoothstep(.93,1.,p));
+  gl_FragColor=vec4(c,1.);
+}`;
+const hero=$('#hero'),range=$('#grow'),stage=$('#stage');
+const AFTER='1782939355736-fc6ed5c24b88';
+let p=0,goal=0,auto=false;
+function show(){range.style.setProperty('--v',(goal*100)+'%');stage.value=goal<.06?'Terrain nu':goal<.4?'La pelouse s\'installe':goal<.62?'Terrasse et piscine':goal<.96?'Les arbres poussent':'Votre jardin est prêt';}
+range.addEventListener('input',()=>{auto=false;goal=range.value/1000;show();});
+(async()=>{
+  try{
+    const E=engine($('#gl'),HERO);
+    const [A,B,M]=await Promise.all([load(U(AFTER,'w=1920&h=1080&fit=crop&crop=entropy&q=72')),load('avant.webp'),load('masque.webp')]);
+    E.bind('A',0,E.tex(A));E.bind('B',1,E.tex(B));E.bind('M',2,E.tex(M));
+    /* les 4 vignettes des étapes sont tirées de la même scène */
+    E.f('look',0,0);E.f('walk',0);E.f('focus',.56,.5);E.size(720,540);
+    document.querySelectorAll('#row canvas').forEach(c=>{E.f('p',+c.dataset.p);E.draw();c.getContext('2d').drawImage($('#gl'),0,0);});
+    const place=()=>{E.fit();E.f('focus',innerWidth/innerHeight<.9?.475:.5,.5);};
+    place();addEventListener('resize',place);
+    if(still){p=goal=1;range.value=1000;show();}
+    const eye=gaze(hero);let y=scrollY;addEventListener('scroll',()=>{y=scrollY;},{passive:true});let walk=0;
+    hero.classList.add('on');
+    setTimeout(()=>{if(!still&&goal===0)auto=true;},900);
+    run(hero,(dt,t)=>{
+      E.pace(dt);
+      if(auto){goal=Math.min(1,goal+Math.min(dt,.05)/6.2);range.value=goal*1000;show();if(goal>=1)auto=false;}
+      p+=(goal-p)*(1-Math.exp(-dt*9));if(Math.abs(goal-p)<.0004)p=goal;
+      if(!still)eye.step(dt,t);
+      walk+=(clamp(y/innerHeight)-walk)*(1-Math.exp(-dt*8));
+      E.f('p',p);E.f('look',-eye.x*.02,-eye.y*.009);E.f('walk',walk*.42);E.draw();
+    });
+  }catch(e){console.warn(e);hero.classList.add('nogl');goal=1;range.value=1000;show();}
+})();
+
+/* ---- scène 2 : ambiances en relief ---- */
+const S=[
+ {k:'tropical',id:'1721989519334-40923a0ee1c0',t:'Tropical',d:'Grandes feuilles, bassin sombre et bains de soleil. Dépaysement garanti sans quitter la maison.'},
+ {k:'famille',id:'1776762893034-c437e452f1be',t:'Familial',d:'Une vraie pelouse pour les enfants, de l\'ombre pour les parents.'},
+ {k:'med',id:'1770460063079-4849ef1b876e',t:'Méditerranéen',d:'Oliviers, lavande et terre cuite. Beau toute l\'année avec peu d\'eau.'},
+ {k:'moderne',id:'1776761363446-4fc3c102cd7d',t:'Patio moderne',d:'Un arbre, un miroir d\'eau, des lianes. Parfait pour les petits espaces.',c:.88},
+ {k:'nuit',id:'1788619371179-b3031f2cbe23',t:'Soirées au jardin',d:'Un éclairage chaud pour dîner dehors et recevoir.'},
+ {k:'entree',id:'1763222208594-58426d30d3c4',t:'Entrée de villa',d:'La première chose que voient vos invités : allées, gazon et massifs.'}
+];
+const src=(s,w)=>U(s.id,`w=${w}&h=${Math.round(w/1.5)}&fit=crop&q=74`);
+const tabs=$('#tabs'),fs=$('#fs'),view=$('#view');
+S.forEach((s,i)=>{
+  const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML=`<span><img loading="lazy" alt="" src="${src(s,360)}"></span>${s.t}`;b.onclick=()=>pick(i);tabs.append(b);
+  fs.insertAdjacentHTML('beforeend',`<label><input type="radio" name="s" value="${s.t}"><span>${s.t}</span></label>`);
+});
+fs.insertAdjacentHTML('beforeend','<label><input type="radio" name="s" value="À définir ensemble" checked><span>Je ne sais pas encore</span></label>');
+let cur=-1,swap=()=>{view.style.backgroundImage=`url("${src(S[cur],1500)}")`;};
+function pick(i){if(i===cur)return;cur=i;$('#vt').textContent=S[i].t;$('#vp').textContent=S[i].d;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  const b=tabs.children[i];if(tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:b.offsetLeft-(tabs.clientWidth-b.clientWidth)/2,behavior:'smooth'});swap();}
+$('#want').addEventListener('click',()=>{fs.querySelectorAll('input')[cur].checked=true;});
+const VIEW=`precision highp float;varying vec2 f;uniform vec2 res,look;uniform float m,k0,k1;uniform sampler2D C0,D0,C1,D1;
+${COVER}
+void main(){
+  vec2 u=cover(f,1.5,vec2(.5),.93),q=u,r=u;float d=0.;
+  for(int i=0;i<5;i++)q=u+look*(texture2D(D0,q).r-.35);
+  vec3 c=texture2D(C0,q*k0).rgb;
+  if(m<1.){for(int i=0;i<5;i++){d=texture2D(D1,r).r;r=u+look*(d-.35);}
+    float w=smoothstep(0.,.35,m*1.35-(1.-d));c=mix(texture2D(C0,q*k0).rgb,texture2D(C1,r*k1).rgb,w);}
+  gl_FragColor=vec4(c,1.);
+}`;
+/* chargée seulement quand on s'en approche */
+new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();
+  try{
+    const E=engine($('#gl2'),VIEW),T={},get=i=>T[i]||(T[i]=Promise.all([load(src(S[i],phone?1200:1600)),load(S[i].k+'_p.webp')]).then(([c,d])=>({c:E.tex(c),d:E.tex(d),k:S[i].c||1})));
+    let now=null,next=null,m=1;const set=(n,o)=>{E.bind('C'+n,n*2,o.c);E.bind('D'+n,n*2+1,o.d);E.f('k'+n,o.k);};
+    E.fit();addEventListener('resize',E.fit);
+    swap=async()=>{const i=cur;try{const o=await get(i);if(i!==cur)return;if(!now){now=o;set(0,o);set(1,o);view.dataset.on=1;return;}if(next){now=next;set(0,now);}next=o;set(1,o);m=0;}catch(x){view.style.backgroundImage=`url("${src(S[i],1500)}")`;}
+      get((i+1)%S.length).catch(()=>{});};
+    if(cur<0)pick(0);else swap();
+    const eye=gaze(view);
+    run(view,(dt,t)=>{if(!now)return;E.pace(dt);if(!still)eye.step(dt,t);
+      if(next){m=Math.min(1,m+dt/.9);if(m>=1){now=next;next=null;set(0,now);}}
+      E.f('m',next?m:1);E.f('look',-eye.x*.034,-eye.y*.018);E.draw();});
+  }catch(x){console.warn(x);$('#gl2').remove();if(cur<0)pick(0);else swap();}
+},{rootMargin:'500px'}).observe(view);
+$('#vt').textContent=S[0].t;$('#vp').textContent=S[0].d;
+
+/* ---- cartes des étapes : inclinaison légère ---- */
+if(!still&&matchMedia('(hover:hover)').matches)document.querySelectorAll('#row li').forEach(l=>{
+  l.addEventListener('pointermove',e=>{const b=l.getBoundingClientRect();l.style.transform=`rotateY(${((e.clientX-b.left)/b.width-.5)*9}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*6}deg)`;},{passive:true});
+  l.addEventListener('pointerleave',()=>l.style.transform='');});
+
+/* ---- devis ---- */
+const surf=$('#surf'),so=$('#so'),ss=()=>{so.value=surf.value+(surf.value==1000?' m² et plus':' m²');surf.style.setProperty('--v',(surf.value-20)/9.8+'%');};surf.oninput=ss;ss();
+$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#nom').value.trim();
+  if(!n){$('#err').textContent='Écrivez votre prénom pour que nous sachions à qui répondre.';$('#nom').focus();return;}
+  $('#err').textContent='';const d=new FormData(e.target),v=$('#ville').value.trim(),w=d.getAll('n');
+  const t=`Bonjour Plan Jardin Maroc,\n\nJe m'appelle ${n} et j'ai un projet de jardin${v?' à '+v:''}.\n\nStyle : ${d.get('s')}\nEnvies : ${w.length?w.join(', '):'à définir'}\nSurface : environ ${so.value}\n\nPouvez-vous me proposer une visite ?`;
+  open('https://wa.me/212660805555?text='+encodeURIComponent(t),'_blank','noopener');});
+new IntersectionObserver(e=>$('#wa').classList.toggle('on',!e[0].isIntersecting)).observe(hero);
+})();
+</script>
+</body>
+</html>
