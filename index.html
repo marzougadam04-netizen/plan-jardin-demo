@@ -21,7 +21,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:"Ysabeau","Gill Sans","Optima",sans-serif;font-size:19px;line-height:1.5;color:var(--ink);background:var(--mist);overflow-x:hidden}
+body{font-family:"Ysabeau","Gill Sans","Optima",sans-serif;font-size:19px;line-height:1.5;font-variant-numeric:lining-nums;color:var(--ink);background:var(--mist);overflow-x:hidden}
 a{color:inherit}
 img{display:block;max-width:100%}
 button,input{font:inherit;color:inherit}
@@ -52,7 +52,7 @@ header .tel{background:var(--ink);color:#fff;padding:11px 20px;border-radius:999
 .hero.nogl{background-image:url("https://images.unsplash.com/photo-1782939355736-fc6ed5c24b88?w=1920&h=1080&fit=crop&crop=entropy&q=75&auto=format")}
 .hero::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(12,22,14,.72));pointer-events:none}
 .hero-in{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(22px,4.5vh,46px);color:#fff;display:grid;grid-template-columns:1fr minmax(300px,440px);gap:40px;align-items:end}
-h1{font-size:clamp(46px,7vw,112px);max-width:9.5em;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+h1{font-size:clamp(46px,5.9vw,104px);text-wrap:wrap;text-shadow:0 2px 30px rgba(0,0,0,.25)}
 .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .grow{background:rgba(14,26,17,.55);border-radius:18px;padding:18px 22px 16px}
 .grow output{display:block;font-size:23px;font-weight:500;line-height:1.2}
@@ -177,7 +177,7 @@ footer{background:var(--ink);color:#b9c8bc;padding:40px var(--pad) calc(40px + e
   <canvas id="gl" aria-hidden="true"></canvas>
   <div class="hero-in">
     <div>
-      <h1>De la terre nue au jardin dont vous rêvez</h1>
+      <h1>De la terre nue <br>au jardin dont vous rêvez</h1>
       <div class="acts"><a class="btn" href="#devis">Demander un devis</a><a class="btn line" href="#styles">Choisir un style</a></div>
     </div>
     <div class="grow">
@@ -205,7 +205,7 @@ footer{background:var(--ink);color:#b9c8bc;padding:40px var(--pad) calc(40px + e
   <ol class="row" id="row">
     <li><canvas width="720" height="540" data-p="0" role="img" aria-label="Terrain nu"></canvas><h3>Visite et plan</h3><p>Nous mesurons le terrain, écoutons vos envies et dessinons le jardin.</p></li>
     <li><canvas width="720" height="540" data-p=".4" role="img" aria-label="Pelouse posée"></canvas><h3>Sol et gazon</h3><p>La terre est préparée, l'arrosage est installé et la pelouse est posée.</p></li>
-    <li><canvas width="720" height="540" data-p=".64" role="img" aria-label="Terrasse et piscine en place"></canvas><h3>Terrasse et piscine</h3><p>Dallage, bassin et coin détente prennent leur place.</p></li>
+    <li><canvas width="720" height="540" data-p=".66" role="img" aria-label="Terrasse et piscine en place"></canvas><h3>Terrasse et piscine</h3><p>Dallage, bassin et coin détente prennent leur place.</p></li>
     <li><canvas width="720" height="540" data-p="1" role="img" aria-label="Jardin planté et terminé"></canvas><h3>Plantations</h3><p>Palmiers, arbres et massifs donnent de l'ombre et de l'intimité.</p></li>
   </ol>
 </section>
@@ -272,7 +272,8 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches, phone=matchM
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
 /* ---- mini moteur WebGL : un seul plan par scène, aucune librairie ---- */
-const load=u=>new Promise((ok,ko)=>{const i=new Image();if(/^http/.test(u))i.crossOrigin='anonymous';i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=()=>ko(new Error(u));i.src=u;});
+const viaImg=u=>new Promise((ok,ko)=>{const i=new Image();if(/^http/.test(u))i.crossOrigin='anonymous';i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=()=>ko(new Error(u));i.src=u;});
+const load=u=>window.createImageBitmap?fetch(u,{mode:'cors'}).then(r=>{if(!r.ok)throw new Error(u);return r.blob();}).then(b=>createImageBitmap(b)).catch(()=>viaImg(u)):viaImg(u);
 function engine(cv,frag){
   const g=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'});
   if(!g)throw new Error('webgl');
@@ -329,19 +330,18 @@ void main(){
   else{
     /* arbres : chaque colonne grandit depuis le pied du mur */
     float yb=q.x<.33?mix(.403,.391,q.x/.33):mix(.391,.438,(q.x-.33)/.67);
-    float w=ns(vec2(q.x*9.,3.))*.75;
-    float g=clamp(seg(.58,.97)*1.75-w,0.,1.);g=1.-pow(1.-g,3.);
-    vec2 s=vec2(q.x+(1.-g)*.006*sin(q.y*40.+q.x*30.),yb-(yb-q.y)/max(g,.02));
-    c=mix(b,a,(1.-ch(q,1.))*seg(.3,.95));
-    if(s.y>0.&&g>.02){float m=ch(s,1.)*step(.83,ch(s,2.));if(s.y<.1&&s.x>.72)m*=seg(.93,1.);c=mix(c,texture2D(A,s).rgb,m);}
+    float w=q.x*.42+ns(vec2(q.x*2.2,3.))*.12;
+    float g=clamp(seg(.66,.96)*1.54-w,0.,1.);g=1.-pow(1.-g,2.4);
+    vec2 s=vec2(q.x,yb-(yb-q.y)/max(g,.02));
+    if(s.y>0.&&g>.02){float m=ch(s,1.)*step(.83,ch(s,2.));if(s.y<.1&&s.x>.72)m*=seg(.93,1.);c=mix(c,texture2D(A,s).rgb,m*smoothstep(0.,.3,g));}
   }
-  c=mix(c,a,smoothstep(.93,1.,p));
+  c=mix(c,a,smoothstep(.88,1.,p));
   gl_FragColor=vec4(c,1.);
 }`;
 const hero=$('#hero'),range=$('#grow'),stage=$('#stage');
 const AFTER='1782939355736-fc6ed5c24b88';
 let p=0,goal=0,auto=false;
-function show(){range.style.setProperty('--v',(goal*100)+'%');stage.value=goal<.06?'Terrain nu':goal<.4?'La pelouse s\'installe':goal<.62?'Terrasse et piscine':goal<.96?'Les arbres poussent':'Votre jardin est prêt';}
+function show(){range.style.setProperty('--v',(goal*100)+'%');stage.value=goal<.06?'Terrain nu':goal<.4?'La pelouse s\'installe':goal<.66?'Terrasse et piscine':goal<.96?'Les arbres poussent':'Votre jardin est prêt';}
 range.addEventListener('input',()=>{auto=false;goal=range.value/1000;show();});
 (async()=>{
   try{
@@ -370,9 +370,9 @@ range.addEventListener('input',()=>{auto=false;goal=range.value/1000;show();});
 
 /* ---- scène 2 : ambiances en relief ---- */
 const S=[
- {k:'tropical',id:'1721989519334-40923a0ee1c0',t:'Tropical',d:'Grandes feuilles, bassin sombre et bains de soleil. Dépaysement garanti sans quitter la maison.'},
+ {k:'tropical',id:'1721989519334-40923a0ee1c0',t:'Tropical',d:'Grandes feuilles, bassin sombre et bains de soleil. Les vacances sans quitter la maison.'},
  {k:'famille',id:'1776762893034-c437e452f1be',t:'Familial',d:'Une vraie pelouse pour les enfants, de l\'ombre pour les parents.'},
- {k:'med',id:'1770460063079-4849ef1b876e',t:'Méditerranéen',d:'Oliviers, lavande et terre cuite. Beau toute l\'année avec peu d\'eau.'},
+ {k:'med',id:'1770460063079-4849ef1b876e',t:'Méditerranéen',d:'Oliviers, plantes aromatiques et terre cuite. Beau toute l\'année avec peu d\'eau.'},
  {k:'moderne',id:'1776761363446-4fc3c102cd7d',t:'Patio moderne',d:'Un arbre, un miroir d\'eau, des lianes. Parfait pour les petits espaces.',c:.88},
  {k:'nuit',id:'1788619371179-b3031f2cbe23',t:'Soirées au jardin',d:'Un éclairage chaud pour dîner dehors et recevoir.'},
  {k:'entree',id:'1763222208594-58426d30d3c4',t:'Entrée de villa',d:'La première chose que voient vos invités : allées, gazon et massifs.'}
@@ -405,7 +405,7 @@ new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();
     let now=null,next=null,m=1;const set=(n,o)=>{E.bind('C'+n,n*2,o.c);E.bind('D'+n,n*2+1,o.d);E.f('k'+n,o.k);};
     E.fit();addEventListener('resize',E.fit);
     swap=async()=>{const i=cur;try{const o=await get(i);if(i!==cur)return;if(!now){now=o;set(0,o);set(1,o);view.dataset.on=1;return;}if(next){now=next;set(0,now);}next=o;set(1,o);m=0;}catch(x){view.style.backgroundImage=`url("${src(S[i],1500)}")`;}
-      get((i+1)%S.length).catch(()=>{});};
+      const rest=()=>{const j=S.findIndex((_,x)=>!T[x]);if(j>=0)get(j).catch(()=>{}).then(()=>setTimeout(rest,250));};if(!phone){swap.done||setTimeout(rest,600);swap.done=1;}else get((i+1)%S.length).catch(()=>{});};
     if(cur<0)pick(0);else swap();
     const eye=gaze(view);
     run(view,(dt,t)=>{if(!now)return;E.pace(dt);if(!still)eye.step(dt,t);
